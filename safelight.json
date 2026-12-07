@@ -1,0 +1,13 @@
+{
+  "id": "enlarger",
+  "name": "Enlarger",
+  "version": "1.0.0",
+  "description": "Prints the photo through an enlarger onto variable-contrast paper: a split-grade paper model with grades 00 to 5 and exposure time, in grey through a contrast filter or as three colour plates with red and blue lamps.",
+  "author": "Anthony Reimche",
+  "main": "dist/index.js",
+  "license": "GPL-3.0-or-later",
+  "categories": ["Looks"],
+  "keywords": ["enlarger", "darkroom", "print", "paper grade", "split grade", "variable contrast", "black and white", "three-colour", "wratten", "f-stop printing"],
+  "repository": "anthonyreimche/Enlarger",
+  "minAppVersion": "3.2.10"
+}

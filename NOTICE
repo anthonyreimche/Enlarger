@@ -1,0 +1,31 @@
+Enlarger, an extension for Safelight
+Copyright (C) 2026 Anthony Reimche
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE.
+
+Ported code
+-----------
+
+The paper model (src/paper.ts, src/table.ts), the taking filters and plates
+(src/taking.ts) and the lamps are ported from Mimizan:
+
+  Mimizan, Copyright (C) Dragan Bojovic
+  https://github.com/Draganito/mimizan
+  Licensed GPL-3.0-or-later
+
+  crates/mimizan-core/src/paper.rs  the split-grade paper: constants, the soft
+                                    and hard passes, the base exposure, grade
+                                    ends, matched means, grade names
+  crates/mimizan-core/src/mix.rs    weights and contrast-filter transmissions
+  crates/mimizan-core/src/plate.rs  plate weights, the camera matrix, settle,
+                                    the typical camera matrix of its tests
+  crates/mimizan-core/src/tone.rs   placing before the paper
+  crates/mimizan-core/src/print.rs  lamps (LAMP_LIMIT, placing per plate)
+  crates/mimizan-core/src/zone.rs   grey card and print gamma
+
+Mimizan's paper curve is its fit to published Ilford Multigrade RC Deluxe
+datasheet data (the grade-00 characteristic curve and the ISO ranges of the
+grades), used here as data.
