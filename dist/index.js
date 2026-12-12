@@ -22,7 +22,7 @@ function u(e) {
 	return .5 * (t + n);
 }
 var d = -.05416490427546971, f = 1.1447781589403825, p = .04294224462390111, m = .1770836763782222, h = -.8533834586466166, g = 2.048872180451122, _ = (e) => d + f * e + p * e * e + m * e * e * e, v = (e) => f + 2 * p * e + 3 * m * e * e, y = (e) => 1 / (1 + Math.exp(-Math.min(40, Math.max(-40, e))));
-function ee() {
+function b() {
 	let e = (e) => {
 		let t = h, n = g;
 		for (let r = 0; r < 80; r++) {
@@ -36,30 +36,30 @@ function ee() {
 		toe: (Math.log(n / .98) - _(h) - v(h) * a) / (a * a)
 	};
 }
-function te(e) {
+function ee(e) {
 	return e > 0 ? -v(h) / (2 * e) : -Infinity;
 }
-function b(e, t) {
+function x(e, t) {
 	if (t < h) {
-		let n = Math.max(t - h, te(e.toe));
+		let n = Math.max(t - h, ee(e.toe));
 		return _(h) + v(h) * n + e.toe * n * n;
 	}
 	return t > g ? _(g) + v(g) * (t - g) : _(t);
 }
-function x(e, t) {
-	return e.kind === "normal" ? l((t - e.mu) / e.sigma) : y(b(e, e.hSpeed + 2 * (t - e.mu)));
+function S(e, t) {
+	return e.kind === "normal" ? l((t - e.mu) / e.sigma) : y(x(e, e.hSpeed + 2 * (t - e.mu)));
 }
-function ne(e, t) {
-	return e.kind === "normal" ? l(-(t - e.mu) / e.sigma) : y(-b(e, e.hSpeed + 2 * (t - e.mu)));
+function C(e, t) {
+	return e.kind === "normal" ? l(-(t - e.mu) / e.sigma) : y(-x(e, e.hSpeed + 2 * (t - e.mu)));
 }
-var S = (t, n) => o * (n - e * Math.log2(t));
-function C(e, t, n, r) {
+var te = (t, n) => o * (n - e * Math.log2(t));
+function w(e, t, n, r) {
 	if (t <= 0) return 1;
-	let i = Number.isNaN(t) ? 1 : t, a = x(e.soft, S(i, n)), o = x(e.hard, S(i, r));
+	let i = Number.isNaN(t) ? 1 : t, a = S(e.soft, te(i, n)), o = S(e.hard, te(i, r));
 	return 1 - (1 - a) * (1 - o);
 }
-function re() {
-	let e = 50 / 100 / (u(r) - u(n)), a = S(i, 0), { hSpeed: o, toe: s } = ee(), c = {
+function ne() {
+	let e = 50 / 100 / (u(r) - u(n)), a = te(i, 0), { hSpeed: o, toe: s } = b(), c = {
 		soft: {
 			kind: "soft",
 			mu: a,
@@ -78,25 +78,25 @@ function re() {
 		let t = -20, n = 20;
 		for (let r = 0; r < 200; r++) {
 			let r = .5 * (t + n);
-			C(c, .18, e, r) < .67 / 2 ? t = r : n = r;
+			w(c, .18, e, r) < .67 / 2 ? t = r : n = r;
 		}
 		return .5 * (t + n);
 	}, d = -20, f = 20;
 	for (let e = 0; e < 200; e++) {
 		let e = .5 * (d + f);
-		C(c, 1, e, l(e)) < .1 / 2 ? d = e : f = e;
+		w(c, 1, e, l(e)) < .1 / 2 ? d = e : f = e;
 	}
 	return c.baseSoft = .5 * (d + f), c.baseHard = l(c.baseSoft), c;
 }
-var ie = null;
-function w() {
-	return ie ??= re(), ie;
+var re = null;
+function T() {
+	return re ??= ne(), re;
 }
-function T(e) {
-	let t = w().black, n = 10 ** (-2 * e);
+function E(e) {
+	let t = T().black, n = 10 ** (-2 * e);
 	return Math.min(1, Math.max(0, (n - t) / (1 - t)));
 }
-var E = [
+var D = [
 	160,
 	130,
 	110,
@@ -105,8 +105,8 @@ var E = [
 	60,
 	50
 ];
-function ae(t, i) {
-	let s = w(), c = (e, n = t, r = i) => C(s, e, n, r), l = () => {
+function ie(t, i) {
+	let s = T(), c = (e, n = t, r = i) => w(s, e, n, r), l = () => {
 		let e = (e) => {
 			let n = -30, r = 30;
 			for (let a = 0; a < 100; a++) {
@@ -120,86 +120,86 @@ function ae(t, i) {
 	return {
 		soft: t,
 		hard: i,
-		eval: (e) => T(c(e)) ** (1 / a),
-		linear: (e) => T(c(e)),
+		eval: (e) => E(c(e)) ** (1 / a),
+		linear: (e) => E(c(e)),
 		density: (e) => 2 * c(e),
-		white: () => T(0) ** (1 / a),
+		white: () => E(0) ** (1 / a),
 		isoRange: l,
 		sceneRangeStops: () => l() / 100 / o / e,
 		grade: () => {
 			let e = l();
-			if (e >= E[0]) return -1;
-			if (e <= E[6]) return 5;
+			if (e >= D[0]) return -1;
+			if (e <= D[6]) return 5;
 			for (let t = 0; t < 6; t++) {
-				let [n, r] = [E[t], E[t + 1]];
+				let [n, r] = [D[t], D[t + 1]];
 				if (e <= n && e >= r) return t - 1 + (n - e) / (n - r);
 			}
 			return 5;
 		}
 	};
 }
-function oe(e, t) {
-	let n = w();
-	return ae(n.baseSoft + e, n.baseHard + t);
+function ae(e, t) {
+	let n = T();
+	return ie(n.baseSoft + e, n.baseHard + t);
 }
-function se(e) {
+function oe(e) {
 	if (e < -.75) return "00";
 	let t = Math.round(Math.max(e, 0) * 2), n = Math.floor(t / 2);
 	return t % 2 == 0 ? String(n) : n === 0 ? "½" : `${n}½`;
 }
-var ce = 72, le = /* @__PURE__ */ new Map();
-function D(e) {
-	let t = le.get(e);
-	return t === void 0 && (t = oe(-e / 24, e / 24).grade(), le.set(e, t)), t;
+var se = 72, ce = /* @__PURE__ */ new Map();
+function O(e) {
+	let t = ce.get(e);
+	return t === void 0 && (t = ae(-e / 24, e / 24).grade(), ce.set(e, t)), t;
 }
-function ue(e) {
-	let [t, n] = k(), r = t, i = n;
+function le(e) {
+	let [t, n] = A(), r = t, i = n;
 	for (; r < i;) {
 		let t = Math.floor((r + i) / 2);
-		D(t) < e ? r = t + 1 : i = t;
+		O(t) < e ? r = t + 1 : i = t;
 	}
-	return r > t && e - D(r - 1) < D(r) - e ? r - 1 : r;
+	return r > t && e - O(r - 1) < O(r) - e ? r - 1 : r;
 }
-var O = null;
-function k() {
-	if (O) return O;
-	let e = (e) => Math.round(oe(-e / 24, e / 24).isoRange()), t = -72;
+var k = null;
+function A() {
+	if (k) return k;
+	let e = (e) => Math.round(ae(-e / 24, e / 24).isoRange()), t = -72;
 	for (let n = 0; n >= -72; n--) if (e(n) >= 160) {
 		t = n;
 		break;
 	}
-	let n = ce;
-	for (let t = 0; t <= ce; t++) if (e(t) <= 50) {
+	let n = se;
+	for (let t = 0; t <= se; t++) if (e(t) <= 50) {
 		n = t;
 		break;
 	}
-	return O = [t, n], O;
+	return k = [t, n], k;
 }
-var de = /* @__PURE__ */ new Map();
-function fe(e) {
-	let t = de.get(e);
+var ue = /* @__PURE__ */ new Map();
+function de(e) {
+	let t = ue.get(e);
 	if (t !== void 0) return t;
-	let n = w(), r = e / 24, i = -16, a = 16;
+	let n = T(), r = e / 24, i = -16, a = 16;
 	for (let e = 0; e < 80; e++) {
 		let e = .5 * (i + a);
-		C(n, .18, n.baseSoft - r + e, n.baseHard + r + e) < .67 / 2 ? i = e : a = e;
+		w(n, .18, n.baseSoft - r + e, n.baseHard + r + e) < .67 / 2 ? i = e : a = e;
 	}
-	return t = .5 * (i + a), de.set(e, t), t;
+	return t = .5 * (i + a), ue.set(e, t), t;
 }
-var A = (e) => Number.isFinite(e) ? e : 0;
-function pe(e, t) {
-	let [n, r] = k(), i = Math.round((A(t) - A(e)) * 12);
+var j = (e) => Number.isFinite(e) ? e : 0;
+function fe(e, t) {
+	let [n, r] = A(), i = Math.round((j(t) - j(e)) * 12);
 	return Math.min(r, Math.max(n, i));
 }
-function j(e, t) {
-	let n = pe(e, t);
+function M(e, t) {
+	let n = fe(e, t);
 	return {
 		contrast: n,
-		time: (A(e) + A(t)) / 2 - fe(n)
+		time: (j(e) + j(t)) / 2 - de(n)
 	};
 }
-function me(e, t) {
-	let n = t + fe(e);
+function pe(e, t) {
+	let n = t + de(e);
 	return {
 		soft: n - e / 24,
 		hard: n + e / 24
@@ -207,7 +207,7 @@ function me(e, t) {
 }
 //#endregion
 //#region src/taking.ts
-var he = [
+var me = [
 	[
 		1.1607,
 		-.4491,
@@ -223,7 +223,7 @@ var he = [
 		.1519,
 		.7616
 	]
-], ge = [
+], he = [
 	[
 		.4124564,
 		.3575761,
@@ -239,12 +239,12 @@ var he = [
 		.119192,
 		.9503041
 	]
-], M = [
+], N = [
 	.25,
 	.5,
 	.25
 ];
-function _e(e, t) {
+function ge(e, t) {
 	let n = (n, r) => e[n][0] * t[0][r] + e[n][1] * t[1][r] + e[n][2] * t[2][r];
 	return [
 		0,
@@ -256,7 +256,7 @@ function _e(e, t) {
 		n(e, 2)
 	]);
 }
-function ve(e) {
+function _e(e) {
 	let t = e[0][0] * (e[1][1] * e[2][2] - e[1][2] * e[2][1]) - e[0][1] * (e[1][0] * e[2][2] - e[1][2] * e[2][0]) + e[0][2] * (e[1][0] * e[2][1] - e[1][1] * e[2][0]), n = (e, n, r, i) => (e * i - n * r) / t;
 	return [
 		[
@@ -276,22 +276,22 @@ function ve(e) {
 		]
 	];
 }
-var ye = (e) => {
+var ve = (e) => {
 	let t = e[0] + e[1] + e[2];
 	return [
 		e[0] / t,
 		e[1] / t,
 		e[2] / t
 	];
-}, N = _e(he, ge).map(ye);
-function P(e, t) {
-	return ye([
+}, P = ge(me, he).map(ve);
+function F(e, t) {
+	return ve([
 		e[0] * t[0],
 		e[1] * t[1],
 		e[2] * t[2]
 	]);
 }
-var F = [
+var I = [
 	{
 		label: "None",
 		transmission: [
@@ -348,23 +348,23 @@ var F = [
 			1
 		]
 	}
-], be = F[4].transmission, xe = F[5].transmission, Se = F[6].transmission, I = [
+], ye = I[4].transmission, be = I[5].transmission, xe = I[6].transmission, L = [
 	{ label: "Camera" },
 	{ label: "Wratten" },
 	{ label: "Channels" }
-], Ce = (e, t) => [
+], Se = (e, t) => [
 	e[0] * t[0][0] + e[1] * t[1][0] + e[2] * t[2][0],
 	e[0] * t[0][1] + e[1] * t[1][1] + e[2] * t[2][1],
 	e[0] * t[0][2] + e[1] * t[1][2] + e[2] * t[2][2]
 ];
-function we(e) {
-	return Ce(P(M, (F[e] ?? F[0]).transmission), N);
+function Ce(e) {
+	return Se(F(N, (I[e] ?? I[0]).transmission), P);
 }
-function Te(e) {
+function we(e) {
 	return e === 1 ? [
-		P(M, be),
-		P(M, xe),
-		P(M, Se)
+		F(N, ye),
+		F(N, be),
+		F(N, xe)
 	] : e === 2 ? [
 		[
 			1,
@@ -381,38 +381,38 @@ function Te(e) {
 			0,
 			1
 		]
-	] : ve(N);
+	] : _e(P);
 }
-function Ee(e) {
-	return _e(Te(e), N);
+function Te(e) {
+	return ge(we(e), P);
 }
-function De() {
-	return Ce(M, N);
+function Ee() {
+	return Se(N, P);
 }
 //#endregion
 //#region src/params.ts
-var L = "enlarger", Oe = `${L}.panel`, R = {
-	taking: `${L}.taking`,
-	paper: `${L}.paper`
-}, z = "paperTable", B = {
+var R = "enlarger", De = `${R}.panel`, z = {
+	taking: `${R}.taking`,
+	paper: `${R}.paper`
+}, B = "paperTable", V = {
 	off: 0,
 	mono: 1,
 	plate: 2
-}, V = [
+}, H = [
 	"Off",
 	"Monochrome",
 	"Plate"
-], H = [
+], U = [
 	{
 		param: "mode",
 		stage: "paper",
 		key: "mode",
 		type: "int",
-		def: B.off,
+		def: V.off,
 		min: 0,
 		max: 2,
 		label: "Print",
-		names: V
+		names: H
 	},
 	{
 		param: "monoFilter",
@@ -421,9 +421,9 @@ var L = "enlarger", Oe = `${L}.panel`, R = {
 		type: "int",
 		def: 0,
 		min: 0,
-		max: F.length - 1,
+		max: I.length - 1,
 		label: "Filter",
-		names: F.map((e) => e.label)
+		names: I.map((e) => e.label)
 	},
 	{
 		param: "plateFilters",
@@ -432,9 +432,9 @@ var L = "enlarger", Oe = `${L}.panel`, R = {
 		type: "int",
 		def: 0,
 		min: 0,
-		max: I.length - 1,
+		max: L.length - 1,
 		label: "Taking filters",
-		names: I.map((e) => e.label)
+		names: L.map((e) => e.label)
 	},
 	{
 		param: "red",
@@ -476,272 +476,272 @@ var L = "enlarger", Oe = `${L}.panel`, R = {
 		max: 8,
 		label: "Hard exposure"
 	}
-], ke = {
-	mode: B.off,
+], Oe = {
+	mode: V.off,
 	monoFilter: 0,
 	plateFilters: 0,
 	red: 0,
 	blue: 0,
 	soft: 0,
 	hard: 0
-}, Ae = (e) => `${R[e.stage]}.${e.key}`;
-function U() {
-	return [`${R.taking}.mode`, `${R.paper}.mode`];
+}, ke = (e) => `${z[e.stage]}.${e.key}`;
+function W() {
+	return [`${z.taking}.mode`, `${z.paper}.mode`];
 }
-var je = (e) => typeof e == "number" && Number.isFinite(e);
-function Me(e, t) {
+var Ae = (e) => typeof e == "number" && Number.isFinite(e);
+function je(e, t) {
 	let n = e.type === "int" ? Math.round(t) : t;
 	return Math.min(e.max, Math.max(e.min, n));
 }
-function Ne(e) {
-	let t = { ...ke };
-	for (let n of H) {
-		let r = n.param === "mode" ? [e[U()[1]], e[U()[0]]].find(je) : e[Ae(n)];
-		je(r) && (t[n.param] = Me(n, r));
+function Me(e) {
+	let t = { ...Oe };
+	for (let n of U) {
+		let r = n.param === "mode" ? [e[W()[1]], e[W()[0]]].find(Ae) : e[ke(n)];
+		Ae(r) && (t[n.param] = je(n, r));
 	}
 	return t;
 }
-function Pe(e) {
+function Ne(e) {
 	let t = {};
-	for (let n of H) if (n.param === "mode") for (let n of U()) t[n] = e.mode;
-	else t[Ae(n)] = e[n.param];
+	for (let n of U) if (n.param === "mode") for (let n of W()) t[n] = e.mode;
+	else t[ke(n)] = e[n.param];
 	return t;
 }
-function Fe() {
-	return Pe(ke);
+function Pe() {
+	return Ne(Oe);
 }
 //#endregion
 //#region src/runtime.ts
-var W = null;
-function Ie(e) {
-	W = e;
+var G = null;
+function Fe(e) {
+	G = e;
 }
-function G() {
-	if (!W) throw Error("[enlarger] api() called before activate()");
-	return W;
+function K() {
+	if (!G) throw Error("[enlarger] api() called before activate()");
+	return G;
 }
-function K(e, t, ...n) {
-	return G().react.createElement(e, t, ...n);
+function q(e, t, ...n) {
+	return K().react.createElement(e, t, ...n);
 }
 //#endregion
 //#region src/Panel.ts
-var q = .05, J = [
+var J = .05, Y = [
 	{
 		value: "off",
-		mode: B.off,
-		label: V[B.off],
+		mode: V.off,
+		label: H[V.off],
 		title: "Leave the photo as it is"
 	},
 	{
 		value: "mono",
-		mode: B.mono,
-		label: V[B.mono],
+		mode: V.mono,
+		label: H[V.mono],
 		title: "Print the photo on black-and-white paper, through a contrast filter"
 	},
 	{
 		value: "plate",
-		mode: B.plate,
-		label: V[B.plate],
+		mode: V.plate,
+		label: H[V.plate],
 		title: "Print three plates, taken through red, green and blue, as one colour print"
 	}
-], Le = [
+], Ie = [
 	"The plates take the photo's own colours: a typical camera's colour matrix (a fixed one, not your camera's), undone",
 	"Red 25, green 58 and blue 47 glass in front of a typical camera's channels: the softer palette of the early three-colour process",
 	"Each plate takes one of a typical camera's channels as it recorded them, without its colour matrix: calmer colour"
-], Re = "The paper's contrast, from grade 00 (softest) to 5 (hardest), made from a soft and a hard exposure. Mid-grey stays where it is.", ze = "Printing time in stops: more time prints darker. A stop of time moves the print about 1.7 stops of the scene.", Be = "A coloured filter over the lens when the negative was taken: it lightens its own colour and darkens the opposite", Ve = "Light through the red plate, in stops: more prints redder, less prints more cyan", He = "Light through the blue plate, in stops: more prints bluer, less prints more yellow", Y = (e) => Number((Math.round(e / q) * q).toFixed(2));
-function Ue() {
-	let { Slider: e } = G().components, { Select: t, SegmentedControl: n, Section: r, Stack: i } = G().ui, a = G().develop.useParamScope(), o = Ne(a.getParams()), s = () => Ne(a.getParams()), c = (e) => a.setParams(Pe(e)), l = (e, t) => a.commit(`Enlarger ${e}`, { detail: t }), u = K(n, {
+], Le = "The paper's contrast, from grade 00 (softest) to 5 (hardest), made from a soft and a hard exposure. Mid-grey stays where it is.", Re = "Printing time in stops: more time prints darker. A stop of time moves the print about 1.7 stops of the scene.", ze = "A coloured filter over the lens when the negative was taken: it lightens its own colour and darkens the opposite", Be = "Light through the red plate, in stops: more prints redder, less prints more cyan", Ve = "Light through the blue plate, in stops: more prints bluer, less prints more yellow", X = (e) => Number((Math.round(e / J) * J).toFixed(2));
+function He() {
+	let { Slider: e } = K().components, { Select: t, SegmentedControl: n, Section: r, Stack: i } = K().ui, a = K().develop.useParamScope(), o = K().i18n.useT(), s = Me(a.getParams()), c = () => Me(a.getParams()), l = (e) => a.setParams(Ne(e)), u = (e, t) => a.commit(`Enlarger ${e}`, { detail: t }), d = q(n, {
 		key: "print",
-		value: J.find((e) => e.mode === o.mode)?.value ?? "off",
+		value: Y.find((e) => e.mode === s.mode)?.value ?? "off",
 		size: "sm",
-		options: J.map(({ value: e, label: t, title: n }) => ({
+		options: Y.map(({ value: e, label: t, title: n }) => ({
 			value: e,
-			label: t,
-			title: n
+			label: o(t),
+			title: o(n)
 		})),
 		onChange: (e) => {
-			let t = J.find((t) => t.value === e);
-			t && t.mode !== s().mode && (c({
-				...s(),
+			let t = Y.find((t) => t.value === e);
+			t && t.mode !== c().mode && (l({
+				...c(),
 				mode: t.mode
-			}), l("print", t.label));
+			}), u("print", t.label));
 		}
-	}), d = { padding: 12 }, f = j(o.soft, o.hard), [p, m] = k(), h = (e) => Math.round(e * 10) / 10, g = (e, t) => c({
-		...s(),
-		...me(e, t)
-	}), _ = K(e, {
+	}), f = { padding: 12 }, p = M(s.soft, s.hard), [m, h] = A(), g = (e) => Math.round(e * 10) / 10, _ = (e, t) => l({
+		...c(),
+		...pe(e, t)
+	}), v = q(e, {
 		key: "grade",
-		label: "Grade",
-		value: h(D(f.contrast)),
-		min: Math.ceil(D(p) * 10) / 10,
-		max: Math.floor(D(m) * 10) / 10,
+		label: o("Grade"),
+		value: g(O(p.contrast)),
+		min: Math.ceil(O(m) * 10) / 10,
+		max: Math.floor(O(h) * 10) / 10,
 		step: .1,
-		defaultValue: h(D(0)),
-		title: Re,
+		defaultValue: g(O(0)),
+		title: o(Le),
 		onChange: (e) => {
-			let t = s();
-			g(ue(e), j(t.soft, t.hard).time);
+			let t = c();
+			_(le(e), M(t.soft, t.hard).time);
 		},
-		onCommit: () => l("grade", `Grade ${se(D(j(s().soft, s().hard).contrast))}`)
-	}), v = K(e, {
+		onCommit: () => u("grade", `Grade ${oe(O(M(c().soft, c().hard).contrast))}`)
+	}), y = q(e, {
 		key: "time",
-		label: "Exposure time",
-		value: Y(Math.min(3, Math.max(-3, f.time))),
+		label: o("Exposure time"),
+		value: X(Math.min(3, Math.max(-3, p.time))),
 		min: -3,
 		max: 3,
-		step: q,
+		step: J,
 		defaultValue: 0,
-		title: ze,
+		title: o(Re),
 		onChange: (e) => {
-			let t = s();
-			g(j(t.soft, t.hard).contrast, e);
+			let t = c();
+			_(M(t.soft, t.hard).contrast, e);
 		},
 		onCommit: () => {
-			let e = Y(j(s().soft, s().hard).time);
-			l("exposure time", `Exposure time ${e > 0 ? "+" : ""}${e}`);
+			let e = X(M(c().soft, c().hard).time);
+			u("exposure time", `Exposure time ${e > 0 ? "+" : ""}${e}`);
 		}
-	}), y = (t, n, r) => K(e, {
+	}), b = (t, n, r) => q(e, {
 		key: t,
-		label: n,
-		value: Y(o[t]),
+		label: o(n),
+		value: X(s[t]),
 		min: -2,
 		max: 2,
-		step: q,
+		step: J,
 		defaultValue: 0,
-		title: r,
-		onChange: (e) => c({
-			...s(),
+		title: o(r),
+		onChange: (e) => l({
+			...c(),
 			[t]: e
 		}),
-		onCommit: () => l(`${n.toLowerCase()} lamp`)
-	}), ee = K(t, {
+		onCommit: () => u(`${n.toLowerCase()} lamp`)
+	}), ee = q(t, {
 		key: "filter",
-		value: String(o.monoFilter),
-		ariaLabel: "Taking filter",
-		title: Be,
-		options: F.map((e, t) => ({
-			value: String(t),
-			label: e.label
-		})),
-		onChange: (e) => {
-			let t = Number(e);
-			t !== s().monoFilter && (c({
-				...s(),
-				monoFilter: t
-			}), l("taking filter", F[t]?.label ?? e));
-		}
-	}), te = K(n, {
-		key: "plates",
-		value: String(o.plateFilters),
-		size: "sm",
+		value: String(s.monoFilter),
+		ariaLabel: o("Taking filter"),
+		title: o(ze),
 		options: I.map((e, t) => ({
 			value: String(t),
-			label: e.label,
-			title: Le[t]
+			label: o(e.label)
 		})),
 		onChange: (e) => {
 			let t = Number(e);
-			t !== s().plateFilters && (c({
-				...s(),
-				plateFilters: t
-			}), l("taking filters", I[t]?.label ?? e));
+			t !== c().monoFilter && (l({
+				...c(),
+				monoFilter: t
+			}), u("taking filter", I[t]?.label ?? e));
 		}
-	}), b = o.mode === B.plate, x = o.mode !== B.off;
-	return K(i, {
+	}), x = q(n, {
+		key: "plates",
+		value: String(s.plateFilters),
+		size: "sm",
+		options: L.map((e, t) => ({
+			value: String(t),
+			label: o(e.label),
+			title: o(Ie[t])
+		})),
+		onChange: (e) => {
+			let t = Number(e);
+			t !== c().plateFilters && (l({
+				...c(),
+				plateFilters: t
+			}), u("taking filters", L[t]?.label ?? e));
+		}
+	}), S = s.mode === V.plate, C = s.mode !== V.off;
+	return q(i, {
 		gap: 6,
-		style: d
-	}, u, K(r, {
+		style: f
+	}, d, q(r, {
 		key: "paper",
-		title: "Paper",
-		enabled: x
-	}, K(i, { gap: 2 }, _, v)), b ? K(r, {
+		title: o("Paper"),
+		enabled: C
+	}, q(i, { gap: 2 }, v, y)), S ? q(r, {
 		key: "taking",
-		title: "Taking filters",
-		enabled: x
-	}, te) : K(r, {
+		title: o("Taking filters"),
+		enabled: C
+	}, x) : q(r, {
 		key: "taking",
-		title: "Taking filter",
-		enabled: x
-	}, ee), b ? K(r, {
+		title: o("Taking filter"),
+		enabled: C
+	}, ee), S ? q(r, {
 		key: "lamps",
-		title: "Lamps",
-		enabled: x
-	}, K(i, { gap: 2 }, y("red", "Red", Ve), y("blue", "Blue", He))) : null);
+		title: o("Lamps"),
+		enabled: C
+	}, q(i, { gap: 2 }, b("red", "Red", Be), b("blue", "Blue", Ve))) : null);
 }
 //#endregion
 //#region src/table.ts
-var X = {
+var Z = {
 	width: 2048,
 	height: 2,
 	from: -4,
 	to: 12
-}, We = (X.width - 1) / (X.to - X.from);
-function Ge() {
-	let e = w(), t = new Float32Array(X.width * X.height);
-	for (let n = 0; n < X.width; n++) {
-		let r = o * (X.from + n / We);
-		t[n] = Math.min(30, -Math.log2(ne(e.soft, r))), t[X.width + n] = Math.min(30, -Math.log2(ne(e.hard, r)));
+}, Ue = (Z.width - 1) / (Z.to - Z.from);
+function We() {
+	let e = T(), t = new Float32Array(Z.width * Z.height);
+	for (let n = 0; n < Z.width; n++) {
+		let r = o * (Z.from + n / Ue);
+		t[n] = Math.min(30, -Math.log2(C(e.soft, r))), t[Z.width + n] = Math.min(30, -Math.log2(C(e.hard, r)));
 	}
 	return {
 		data: t,
-		width: X.width,
-		height: X.height,
+		width: Z.width,
+		height: Z.height,
 		format: "r16f",
 		version: 1
 	};
 }
 //#endregion
 //#region src/glsl.ts
-function Z(e) {
+function Q(e) {
 	let t = String(e);
 	return /[.e]/.test(t) ? t : `${t}.0`;
 }
-var Q = (e) => `vec3(${e.map(Z).join(", ")})`;
-function Ke() {
+var $ = (e) => `vec3(${e.map(Q).join(", ")})`;
+function Ge() {
 	return `vec3 enMono(int id) {
-${F.slice(1).map((e, t) => `  if (id == ${t + 1}) return ${Q(we(t + 1))};`).join("\n")}
-  return ${Q(we(0))};
+${I.slice(1).map((e, t) => `  if (id == ${t + 1}) return ${$(Ce(t + 1))};`).join("\n")}
+  return ${$(Ce(0))};
 }`;
 }
-function qe() {
+function Ke() {
 	let e = (e) => {
-		let [t, n, r] = Ee(e);
-		return `vec3(dot(${Q(t)}, x), dot(${Q(n)}, x), dot(${Q(r)}, x))`;
+		let [t, n, r] = Te(e);
+		return `vec3(dot(${$(t)}, x), dot(${$(n)}, x), dot(${$(r)}, x))`;
 	};
 	return `vec3 enPlate(int id, vec3 x) {
-${I.slice(1).map((t, n) => `  if (id == ${n + 1}) return ${e(n + 1)};`).join("\n")}
+${L.slice(1).map((t, n) => `  if (id == ${n + 1}) return ${e(n + 1)};`).join("\n")}
   return ${e(0)};
 }`;
 }
-var Je = [
+var qe = [
+	Ge(),
 	Ke(),
-	qe(),
 	"vec3 enSettle(vec3 p, float lum) {\n  if (!(lum > 0.0)) return any(lessThan(p, vec3(0.0))) ? vec3(min(lum, 0.0)) : p;\n  float t = 1.0;\n  for (int i = 0; i < 3; i++) {\n    if (p[i] < 0.0) t = min(t, lum / (lum - p[i]));\n  }\n  return t < 1.0 ? vec3(lum) + t * (p - vec3(lum)) : p;\n}"
-].join("\n\n"), Ye = `if (mode == 1) {
+].join("\n\n"), Je = `if (mode == 1) {
   lin = vec3(dot(enMono(monoFilter), lin));
 } else if (mode == 2) {
-  vec3 enTaken = enSettle(enPlate(plateFilters, lin), dot(${Q(De())}, lin));
+  vec3 enTaken = enSettle(enPlate(plateFilters, lin), dot(${$(Ee())}, lin));
   lin = enTaken * vec3(exp2(red), 1.0, exp2(blue));
-}`, $ = X.width, Xe = `float enLeft(int row, float stops) {
-  float x = clamp((stops - ${Z(X.from)}) * ${Z(We)}, 0.0, ${Z($ - 1)});
-  highp int i = int(min(floor(x), ${Z($ - 2)}));
+}`, Ye = Z.width, Xe = `float enLeft(int row, float stops) {
+  float x = clamp((stops - ${Q(Z.from)}) * ${Q(Ue)}, 0.0, ${Q(Ye - 1)});
+  highp int i = int(min(floor(x), ${Q(Ye - 2)}));
   float t = x - float(i);
-  float a = texelFetch(${z}, ivec2(i, row), 0).r;
-  float b = texelFetch(${z}, ivec2(i + 1, row), 0).r;
+  float a = texelFetch(${B}, ivec2(i, row), 0).r;
+  float b = texelFetch(${B}, ivec2(i + 1, row), 0).r;
   return mix(a, b, t);
-}`, Ze = () => w().black, Qe = [Xe, `float enPrint(float l, float ts, float th) {
+}`, Ze = () => T().black, Qe = [Xe, `float enPrint(float l, float ts, float th) {
   if (l <= 0.0) return 0.0;
   float v = isnan(l) ? 1.0 : l;
-  float scene = ${Z(-e)} * log2(v);
+  float scene = ${Q(-e)} * log2(v);
   float left = exp2(-(enLeft(0, ts + scene) + enLeft(1, th + scene)));
-  float r = exp2(${Z(-2 * Math.log2(10))} * (1.0 - left));
-  return clamp((r - ${Z(Ze())}) / ${Z(1 - Ze())}, 0.0, 1.0);
-}`].join("\n\n"), $e = `if (mode > 0 && textureSize(${z}, 0).x == ${$}) {
+  float r = exp2(${Q(-2 * Math.log2(10))} * (1.0 - left));
+  return clamp((r - ${Q(Ze())}) / ${Q(1 - Ze())}, 0.0, 1.0);
+}`].join("\n\n"), $e = `if (mode > 0 && textureSize(${B}, 0).x == ${Ye}) {
 #if SL_PROCESS_VERSION >= 2
   lin *= slShoulderGain;
 #endif
-  float enTs = ${Z(w().baseSoft)} + soft;
-  float enTh = ${Z(w().baseHard)} + hard;
+  float enTs = ${Q(T().baseSoft)} + soft;
+  float enTh = ${Q(T().baseHard)} + hard;
   if (mode == 1) {
     lin = vec3(enPrint(lin.g, enTs, enTh));
   } else {
@@ -760,25 +760,25 @@ var Je = [
 	...e.names ? { display: { options: [...e.names] } } : {}
 });
 function tt(e) {
-	let t = H.filter((t) => t.stage === e).map(et), n = H.find((e) => e.param === "mode");
+	let t = U.filter((t) => t.stage === e).map(et), n = U.find((e) => e.param === "mode");
 	return e === "taking" && n ? [et(n), ...t] : t;
 }
 function nt() {
 	return {
-		id: R.taking,
+		id: z.taking,
 		name: "Enlarger taking filters",
 		phase: "scene-linear",
 		priority: 950,
-		glsl: Ye,
-		helpers: Je,
+		glsl: Je,
+		helpers: qe,
 		uniforms: tt("taking"),
 		presetScope: "global",
-		dormantWhen: { mode: B.off }
+		dormantWhen: { mode: V.off }
 	};
 }
 function rt() {
 	return {
-		id: R.paper,
+		id: z.paper,
 		name: "Enlarger paper",
 		phase: "tone-map",
 		priority: 900,
@@ -786,14 +786,14 @@ function rt() {
 		helpers: Qe,
 		uniforms: tt("paper"),
 		textures: [{
-			key: z,
+			key: B,
 			kind: "lut",
 			format: "r16f",
-			width: X.width,
-			height: X.height
+			width: Z.width,
+			height: Z.height
 		}],
 		presetScope: "global",
-		dormantWhen: { mode: B.off }
+		dormantWhen: { mode: V.off }
 	};
 }
 function it() {
@@ -802,16 +802,16 @@ function it() {
 //#endregion
 //#region src/index.ts
 function at() {
-	let e = G().stores.useDevelopStore.getState();
-	e.setDynParams(Fe()), e.commitEdit("Enlarger reset", { detail: "All settings" });
+	let e = K().stores.useDevelopStore.getState();
+	e.setDynParams(Pe()), e.commitEdit("Enlarger reset", { detail: "All settings" });
 }
 function ot(e) {
-	Ie(e);
+	Fe(e);
 	for (let t of it()) e.registerProcessingStage(t);
-	e.setStageTexture(R.paper, z, Ge()), e.registerPanel({
-		id: Oe,
+	e.setStageTexture(z.paper, B, We()), e.registerPanel({
+		id: De,
 		title: "Enlarger",
-		component: Ue,
+		component: He,
 		defaultDock: {
 			module: "develop",
 			direction: "right",
@@ -824,8 +824,8 @@ function ot(e) {
 }
 function st() {
 	try {
-		let e = G();
-		for (let t of Object.values(R)) e.unregisterProcessingStage(t);
+		let e = K();
+		for (let t of Object.values(z)) e.unregisterProcessingStage(t);
 	} catch {}
 }
 //#endregion

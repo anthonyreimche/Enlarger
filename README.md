@@ -27,9 +27,13 @@ The grade is the hard time over the soft, in twelfths of a stop; its name is rea
 
 On the GPU each pass is a table over 16 stops of exposure, 2048 entries, read with linear interpolation: within a part in a thousand of the exact print.
 
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, the panel follows Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. Undo's step names stay in English, because they are saved with the edit.
+
 ## Requirements
 
-Safelight 3.2.10 or later.
+Safelight 3.2.11 or later.
 
 ## Development
 

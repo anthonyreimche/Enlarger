@@ -40,6 +40,7 @@ export function EnlargerPanel(): ReactElement {
   const { Slider } = api().components;
   const { Select, SegmentedControl, Section, Stack } = api().ui;
   const scope = api().develop.useParamScope();
+  const t = api().i18n.useT();
   const p = readParams(scope.getParams());
 
   // Drags outrun React's renders, so a change starts from the bag the scope
@@ -59,7 +60,7 @@ export function EnlargerPanel(): ReactElement {
     key: "print",
     value: MODES.find((m) => m.mode === p.mode)?.value ?? "off",
     size: "sm",
-    options: MODES.map(({ value, label, title }) => ({ value, label, title })),
+    options: MODES.map(({ value, label, title }) => ({ value, label: t(label), title: t(title) })),
     onChange: setMode,
   });
 
@@ -72,13 +73,13 @@ export function EnlargerPanel(): ReactElement {
 
   const grade = h(Slider, {
     key: "grade",
-    label: "Grade",
+    label: t("Grade"),
     value: tenths(gradeOf(print.contrast)),
     min: Math.ceil(gradeOf(softEnd) * 10) / 10,
     max: Math.floor(gradeOf(hardEnd) * 10) / 10,
     step: 0.1,
     defaultValue: tenths(gradeOf(0)),
-    title: GRADE_TITLE,
+    title: t(GRADE_TITLE),
     onChange: (g: number) => {
       const now = live();
       setPair(contrastOfGrade(g), readPrint(now.soft, now.hard).time);
@@ -88,13 +89,13 @@ export function EnlargerPanel(): ReactElement {
 
   const time = h(Slider, {
     key: "time",
-    label: "Exposure time",
+    label: t("Exposure time"),
     value: snap(Math.min(STOP_LIMIT, Math.max(-STOP_LIMIT, print.time))),
     min: -STOP_LIMIT,
     max: STOP_LIMIT,
     step: STOP_STEP,
     defaultValue: 0,
-    title: TIME_TITLE,
+    title: t(TIME_TITLE),
     onChange: (t: number) => {
       const now = live();
       setPair(readPrint(now.soft, now.hard).contrast, t);
@@ -108,13 +109,13 @@ export function EnlargerPanel(): ReactElement {
   const lamp = (key: "red" | "blue", label: string, title: string) =>
     h(Slider, {
       key,
-      label,
+      label: t(label),
       value: snap(p[key]),
       min: -LAMP_LIMIT,
       max: LAMP_LIMIT,
       step: STOP_STEP,
       defaultValue: 0,
-      title,
+      title: t(title),
       onChange: (v: number) => write({ ...live(), [key]: v }),
       onCommit: () => commit(`${label.toLowerCase()} lamp`),
     });
@@ -122,9 +123,9 @@ export function EnlargerPanel(): ReactElement {
   const monoFilter = h(Select, {
     key: "filter",
     value: String(p.monoFilter),
-    ariaLabel: "Taking filter",
-    title: FILTER_TITLE,
-    options: MONO_FILTERS.map((f, i) => ({ value: String(i), label: f.label })),
+    ariaLabel: t("Taking filter"),
+    title: t(FILTER_TITLE),
+    options: MONO_FILTERS.map((f, i) => ({ value: String(i), label: t(f.label) })),
     onChange: (v: string) => {
       const i = Number(v);
       if (i === live().monoFilter) return;
@@ -137,7 +138,7 @@ export function EnlargerPanel(): ReactElement {
     key: "plates",
     value: String(p.plateFilters),
     size: "sm",
-    options: PLATE_FILTERS.map((f, i) => ({ value: String(i), label: f.label, title: PLATE_TITLES[i] })),
+    options: PLATE_FILTERS.map((f, i) => ({ value: String(i), label: t(f.label), title: t(PLATE_TITLES[i]) })),
     onChange: (v: string) => {
       const i = Number(v);
       if (i === live().plateFilters) return;
@@ -153,14 +154,14 @@ export function EnlargerPanel(): ReactElement {
     Stack,
     { gap: 6, style: inset },
     printSwitch,
-    h(Section, { key: "paper", title: "Paper", enabled }, h(Stack, { gap: 2 }, grade, time)),
+    h(Section, { key: "paper", title: t("Paper"), enabled }, h(Stack, { gap: 2 }, grade, time)),
     plate
-      ? h(Section, { key: "taking", title: "Taking filters", enabled }, plateFilters)
-      : h(Section, { key: "taking", title: "Taking filter", enabled }, monoFilter),
+      ? h(Section, { key: "taking", title: t("Taking filters"), enabled }, plateFilters)
+      : h(Section, { key: "taking", title: t("Taking filter"), enabled }, monoFilter),
     plate
       ? h(
           Section,
-          { key: "lamps", title: "Lamps", enabled },
+          { key: "lamps", title: t("Lamps"), enabled },
           h(Stack, { gap: 2 }, lamp("red", "Red", RED_TITLE), lamp("blue", "Blue", BLUE_TITLE)),
         )
       : null,

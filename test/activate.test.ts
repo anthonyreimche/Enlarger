@@ -43,10 +43,10 @@ describe("manifest", () => {
   it("matches the package and the stage ids", () => {
     expect(manifest.id).toBe(EXT_ID);
     expect(manifest.version).toBe(pkg.version);
-    expect(manifest.version).toBe("1.0.0");
+    expect(manifest.version).toBe("1.1.0");
     expect(manifest.license).toBe("GPL-3.0-or-later");
     expect(pkg.license).toBe("GPL-3.0-or-later");
-    expect(manifest.minAppVersion).toBe("3.2.10");
+    expect(manifest.minAppVersion).toBe("3.2.11");
   });
 });
 

@@ -8,6 +8,7 @@ import { DEFAULTS, STAGE, deriveAll, readParams, type Params } from "../src/para
 import { initRuntime } from "../src/runtime";
 import type { ParamScope, SafelightAPI, SegmentedControlProps, SelectProps, SliderProps } from "../src/safelight";
 import { MONO_FILTERS } from "../src/taking";
+import { fakeI18n } from "./support/fake-i18n";
 import { fakeStore, type DevelopSlice } from "./support/fake-store";
 
 interface Node {
@@ -56,6 +57,7 @@ function rig(over: Partial<Params> = {}) {
     ui: { Stack, Select, Section, SegmentedControl, tokens: {} },
     stores: { useDevelopStore: photo },
     develop: { useParamScope: () => scope },
+    i18n: fakeI18n().i18n,
   } as unknown as SafelightAPI);
 
   const render = () => {

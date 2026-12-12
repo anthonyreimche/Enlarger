@@ -1,7 +1,7 @@
 {
   "name": "safelight-enlarger",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Enlarger extension for Safelight: prints the photo on split-grade variable-contrast paper, in grey or as three colour plates, with grade, exposure time, lamps and taking filters.",
   "type": "module",
   "scripts": {
